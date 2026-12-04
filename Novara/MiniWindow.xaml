@@ -1,0 +1,36 @@
+﻿<Window x:Class="NovaAFK.MiniWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Novara mini" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize" SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual" ShowActivated="False"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        Foreground="{StaticResource TextBrush}" UseLayoutRounding="True">
+
+    <Border x:Name="Card" Margin="12" CornerRadius="12" Background="{StaticResource BgBrush}"
+            BorderBrush="#2A2C36" BorderThickness="1" Padding="12,9,8,9" Opacity="0"
+            MouseLeftButtonDown="Card_MouseDown">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="16" ShadowDepth="2" Opacity="0.5"/>
+        </Border.Effect>
+        <StackPanel Orientation="Horizontal">
+            <Image Source="pack://application:,,,/Assets/logo-64.png" Width="20" Height="20" VerticalAlignment="Center"
+                   Margin="0,0,11,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <StackPanel VerticalAlignment="Center" Width="118">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse x:Name="Dot" Width="7" Height="7" Fill="#F2546B" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TimeText" Text="00:00:00" FontFamily="{StaticResource DisplayFont}" FontSize="17"
+                               FontWeight="SemiBold" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock x:Name="SubText" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="14,0,0,0"
+                           TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <Button x:Name="ToggleButton" Style="{StaticResource PrimaryButton}" Width="38" Height="36"
+                    Margin="6,0,0,0" Click="Toggle_Click">
+                <TextBlock x:Name="ToggleIcon" Text="&#xE768;" FontFamily="{StaticResource IconFont}" FontSize="13"/>
+            </Button>
+            <Button x:Name="ExpandButton" Style="{StaticResource TitleButton}" Content="&#xE740;" Width="30" Height="36"
+                    Margin="4,0,0,0" FontSize="12" Click="Expand_Click"/>
+        </StackPanel>
+    </Border>
+</Window>

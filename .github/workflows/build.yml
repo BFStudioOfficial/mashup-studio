@@ -1,0 +1,88 @@
+# Bygger Novara, Novara Lite og Clickara direkte fra koden i repoet.
+# Når SignPath er sat op (se README), bliver .exe-filerne også signeret.
+# Et tag som v1.0.0 laver en GitHub Release med filerne.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Build Novara
+        run: >
+          dotnet publish Novara/Novara.csproj -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true -p:DebugType=none -o build/Novara
+
+      - name: Build Novara Lite
+        run: dotnet build NovaraLite/NovaraLite.csproj -c Release -o build/NovaraLite
+
+      - name: Build Clickara
+        run: dotnet build Clickara/Clickara.csproj -c Release -o build/Clickara
+
+      - name: Collect the .exe files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item build/Novara/Novara.exe, build/NovaraLite/NovaraLite.exe, build/Clickara/Clickara.exe out/
+          Get-ChildItem out | Format-Table Name, Length
+
+      - name: Upload unsigned build
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned
+          path: out/
+
+      # Signering via SignPath Foundation (gratis for open source).
+      # Kører kun, når repo-variablen SIGNPATH_ORGANIZATION_ID og secret'en SIGNPATH_API_TOKEN er sat.
+      - name: Sign with SignPath
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' && github.event_name != 'pull_request' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed
+
+      - name: Upload signed build
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' && github.event_name != 'pull_request' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: signed
+          path: signed/
+
+      - name: Pick files for the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $src = if (Test-Path signed) { 'signed' } else { 'out' }
+          New-Item -ItemType Directory -Force release | Out-Null
+          Copy-Item "$src/*.exe" release/
+          "Release uses: $src"
+
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.exe
+          generate_release_notes: true

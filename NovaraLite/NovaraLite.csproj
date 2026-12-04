@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Lite: bygget til .NET Framework 4.8, som allerede er i Windows 10/11.
+       Så er .exe'en selve programmet - intet ekstra startprogram, ingen runtime at installere. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>NovaraLite</AssemblyName>
+    <RootNamespace>NovaLite</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Product>Novara Lite</Product>
+    <Company>Mashup Studio</Company>
+    <AssemblyTitle>Novara Lite</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="logo.png" />
+  </ItemGroup>
+
+</Project>

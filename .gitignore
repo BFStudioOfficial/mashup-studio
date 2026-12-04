@@ -1,0 +1,12 @@
+# Build-output
+bin/
+obj/
+build/
+dist/
+dist-small/
+*.user
+.vs/
+
+# Gamle filer, der ikke hører til i repoet
+Novara/screenshot*.png
+Novara/tools/
