@@ -61,4 +61,6 @@ Settings are stored locally in `%AppData%\Novara` and `%AppData%\Clickara`.
 
 ## License
 
-[MIT](LICENSE) © Mashup Studio
+The source code is licensed under [MIT](LICENSE) © Mashup Studio.
+
+The names "Mashup Studio", "Novara", "Novara Lite" and "Clickara" and their logos and icons are not covered by the MIT license. Don't use them for your own versions or other projects without permission. If you publish a modified version, give it a different name and icon.
