@@ -1,4 +1,4 @@
-# Bygger Novara, Novara Lite og Clickara direkte fra koden i repoet.
+# Bygger Novara, Novara Lite, Clickara og Loopara direkte fra koden i repoet.
 # Når SignPath er sat op (se README), bliver .exe-filerne også signeret.
 # Et tag som v1.0.0 laver en GitHub Release med filerne.
 name: Build
@@ -35,11 +35,14 @@ jobs:
       - name: Build Clickara
         run: dotnet build Clickara/Clickara.csproj -c Release -o build/Clickara
 
+      - name: Build Loopara
+        run: dotnet build Loopara/Loopara.csproj -c Release -o build/Loopara
+
       - name: Collect the .exe files
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force out | Out-Null
-          Copy-Item build/Novara/Novara.exe, build/NovaraLite/NovaraLite.exe, build/Clickara/Clickara.exe out/
+          Copy-Item build/Novara/Novara.exe, build/NovaraLite/NovaraLite.exe, build/Clickara/Clickara.exe, build/Loopara/Loopara.exe out/
           Get-ChildItem out | Format-Table Name, Length
 
       - name: Upload unsigned build
